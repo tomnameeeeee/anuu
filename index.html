@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>untuk kmuu</title>
+
+<style>
+body {
+  margin: 0;
+  background: radial-gradient(circle at center, #1a1a2e, #0f0f1a);
+  font-family: 'Segoe UI', sans-serif;
+  color: white;
+  overflow: hidden;
+}
+
+/* HALAMAN AWAL */
+.start {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #000000aa;
+  z-index: 10;
+}
+
+button {
+  padding: 12px 25px;
+  border-radius: 20px;
+  border: none;
+  background: #ffffff22;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* SCENE TENGAH FIX */
+.scene {
+  display: none;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* CARD 3D */
+.card {
+  width: 90%;
+  max-width: 320px;
+  transform-style: preserve-3d;
+  transition: transform 0.2s ease;
+}
+
+/* ISI */
+.inner {
+  background: rgba(255,255,255,0.06);
+  border-radius: 20px;
+  padding: 20px;
+  backdrop-filter: blur(15px);
+  text-align: center;
+}
+
+/* FOTO */
+img {
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  border-radius: 15px;
+  object-fit: cover;
+  margin-bottom: 15px;
+}
+
+/* TEKS */
+h1 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #ddd;
+}
+
+/* LOVE */
+.heart {
+  position: fixed;
+  width: 15px;
+  height: 15px;
+  background: pink;
+  transform: rotate(45deg);
+  animation: float 6s linear infinite;
+}
+
+.heart::before,
+.heart::after {
+  content: '';
+  width: 15px;
+  height: 15px;
+  background: pink;
+  border-radius: 50%;
+  position: absolute;
+}
+
+.heart::before {
+  top: -7px;
+}
+
+.heart::after {
+  left: -7px;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh) rotate(45deg); opacity: 0;}
+  20% {opacity: 1;}
+  100% { transform: translateY(-10vh) rotate(45deg); opacity: 0;}
+}
+
+/* RESPONSIVE */
+@media (max-width: 400px) {
+  h1 { font-size: 18px; }
+  p { font-size: 14px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="start">
+  <button onclick="start()">Buka</button>
+</div>
+
+<div class="scene" id="scene">
+  <div class="card" id="card">
+    <div class="inner">
+      <img src="tasya2.jpg">
+      <h1>happy birthday cayang akuuuu🎊🎉</h1>
+      <p>
+        cieee uda bisa bikin ktp ni yeeee, panjang umur ya sayang
+sehat selaluu, semogaaa yg disemogakan tersemogakan hhe
+aku bangga bgt sm kmu uda jadi pribadi yg lebih baik
+sm aku terus yaaa, i lv u bb♥️.
+      </p>
+    </div>
+  </div>
+</div>
+
+<audio id="music" src="musik.mp3"></audio>
+
+<script>
+// 3D tilt (halus, tidak lebay)
+const card = document.getElementById("card");
+
+document.addEventListener("mousemove", (e) => {
+  let x = (window.innerWidth / 2 - e.clientX) / 25;
+  let y = (window.innerHeight / 2 - e.clientY) / 25;
+  card.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+});
+
+// love generator (lebih smooth & tidak numpuk)
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 2 + 4) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 6000);
+}
+
+setInterval(createHeart, 600);
+
+// START + MUSIK FADE IN
+function start() {
+  document.querySelector(".start").style.display = "none";
+  document.getElementById("scene").style.display = "flex";
+
+  const music = document.getElementById("music");
+  music.volume = 0;
+  music.play();
+
+  let vol = 0;
+  const fade = setInterval(() => {
+    if (vol < 1) {
+      vol += 0.02;
+      music.volume = vol;
+    } else {
+      clearInterval(fade);
+    }
+  }, 200);
+}
+</script>
+
+</body>
+</html>
